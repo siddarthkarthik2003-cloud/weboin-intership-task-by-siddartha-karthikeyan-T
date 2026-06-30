@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text-primary);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --color-accent-glow: var(--accent-glow);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border-color);
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-syne);
+
+  --animate-fade-up: fade-up 0.7s ease-out both;
+  --animate-fade-up-delay-1: fade-up 0.7s ease-out 0.15s both;
+  --animate-fade-up-delay-2: fade-up 0.7s ease-out 0.3s both;
+  --animate-fade-up-delay-3: fade-up 0.7s ease-out 0.45s both;
+  --animate-bounce-slow: bounce-slow 2s ease-in-out infinite;
+  --animate-gradient: gradient-shift 8s ease infinite;
+}
+
+:root {
+  --bg: #FAFAFA;
+  --surface: #F3F2FF;
+  --accent: #7B5EA7;
+  --accent-glow: #A78BFA;
+  --text-primary: #0A0A0F;
+  --text-muted: #6B6A79;
+  --border-color: #D8D6E3;
+}
+
+.dark {
+  --bg: #0A0A0F;
+  --surface: #13131A;
+  --accent: #7B5EA7;
+  --accent-glow: #A78BFA;
+  --text-primary: #F0EEF6;
+  --text-muted: #8B8A99;
+  --border-color: #2A2A38;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Radial gradient orb — atmospheric depth element */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(100px);
+  opacity: 0.2;
+  z-index: 0;
+}
+
+/* Eyebrow label style */
+.eyebrow {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  color: var(--accent-glow);
+}
+
+/* Focus ring for accessibility */
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(123, 94, 167, 0.25);
+}
